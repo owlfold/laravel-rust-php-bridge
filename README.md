@@ -10,7 +10,7 @@ These are community packages. They are not part of Laravel and are not maintaine
 
 | Crate | What it does | Status |
 |---|---|---|
-| [`owlfold-laravel-php-session`](crates/php-session) | Read a PHP Laravel session: the encrypted cookie, the `database`, `redis` or `file` store, PHP's `serialize()` format, the signed-in user | ready for review, not yet on crates.io |
+| [`owlfold-laravel-php-session`](crates/php-session) | Read a PHP Laravel session: the encrypted cookie, the `database`, `redis` or `file` store, PHP's `serialize()` format, the signed-in user | [crates.io](https://crates.io/crates/owlfold-laravel-php-session) |
 
 More will follow as we move further: reading PHP's cache, and Markdown rendered byte for byte as `league/commonmark` does.
 
