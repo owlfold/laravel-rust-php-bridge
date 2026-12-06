@@ -1,0 +1,45 @@
+{
+    "note": "Throwaway keys made by make.php for tests; not a secret of any environment.",
+    "laravel": "v13.45.0",
+    "cbc_key": "base64:uReFyViV1Cyp1iOKy54OE/39mdoAWU4GLjotjpqHGEk=",
+    "gcm_key": "base64:KC0Ed3SnN2rA2NR4eOgy5wlbD0xnwotDDqhgpoj58zo=",
+    "cookie_name": "laravel_session",
+    "session_id": "615ebb3b944dac5eb12215cb620fe2fc2dd405b5",
+    "guard_hash": "59ba36addc2b2f9401580f014c7f58ea4e30989d",
+    "password_hash": "$2y$12$fixturefixturefixturefuWg2l1hVZ9qJ0m8n0bXq0bS8b7lR5n2",
+    "attributes": {
+        "_token": "csrf-fixture-token",
+        "_previous": {
+            "url": "https://example.com/account",
+            "route": "account"
+        },
+        "_flash": {
+            "old": [],
+            "new": []
+        },
+        "login_web_59ba36addc2b2f9401580f014c7f58ea4e30989d": 42,
+        "password_hash_web": "2e619bbbe019d5d98f58284f79fc9c0d76ce04a25a17c52728d15ea2d73f9bd8",
+        "cart": {
+            "items": [
+                3,
+                5,
+                8
+            ],
+            "total": 19.5,
+            "coupon": null
+        },
+        "name": "Мария",
+        "admin": false
+    },
+    "cookie_cbc": "eyJpdiI6IkZhSzlXTS9YY21NMVh3Q2ZPRU1tSkE9PSIsInZhbHVlIjoiK1ZnekhRZUEwR1NHSUdWbjFXVURsU0dsTHltRkZhdUJoaXJPSzVML0t6aUJHcUg1ZHU3bjh4N0szQ2tEcXJTYTMvTG5oZ1I5cGV6NU5MdU1DdEE5MG53N3FocXNXYmo2Mm15T3lFODRFUmVZdVRaTEZHRnczSzlJTVBSVE1QbisiLCJtYWMiOiI2YTEwNGE1Y2QxYTgwNDVlNGQ1N2VmZDU4MzRhNzE0NjEzOWQzZjY2OTI1MDUwZmFkNTJmOTcyNjAzYjBlNWEzIiwidGFnIjoiIn0=",
+    "cookie_gcm": "eyJpdiI6ImRTTFp1M3Q1Y0pQeWNKMHciLCJ2YWx1ZSI6InFPQ2NzOFlYTGcxdHM4Y0dSZHAwMkdaaVZmUTljY3JubU1DVXpmMjhEWllHRFVGRlJ6WkVsZFEyT0U2QkRnL1FwK0xUMEYyNEQ3VHljWS9KRXBWNGo3OFA1KzkwTXJ2SnRvUDJkQUpzdHNscyIsIm1hYyI6IiIsInRhZyI6IjdidGRPZFFQRlZmOStxSVVlT2xjZHc9PSJ9",
+    "remember_name": "remember_web_59ba36addc2b2f9401580f014c7f58ea4e30989d",
+    "remember_cookie": "eyJpdiI6IkhmUDVTVHlMUjczWVVORnVERU9NdXc9PSIsInZhbHVlIjoiWFc1akpPR1hDclQza3RwT0ZYU3JmSTg2M0JlcFoxSVBTNmdKd2xhVmMvVzcvTmhTeUl1U1k2RnRCWnd4TjFBV0h4RmdCZExmYW5QVU1idkcxa3lMbWd4WlZucnAzbE9FeVlBVXEwQVFmc3FJRE5ITzNOdFl3aWZRSkZHWHFQaFFia3ZsMS8yMkUzam9wM243R2llK1Y5VWdENWxYczhmZVVCU2Y1VUpZZzN3PSIsIm1hYyI6IjFhZjk1ODg3MzAyY2ZlOWY5NjU0ZDVkMzkyNGEwOWMzNjFhYThkY2IwZGI1YmQwNzZhOGQ5MjI1ZjlhMmRhMGQiLCJ0YWciOiIifQ==",
+    "data_php": "a:9:{s:6:\"_token\";s:18:\"csrf-fixture-token\";s:9:\"_previous\";a:2:{s:3:\"url\";s:27:\"https://example.com/account\";s:5:\"route\";s:7:\"account\";}s:6:\"_flash\";a:2:{s:3:\"old\";a:0:{}s:3:\"new\";a:0:{}}s:50:\"login_web_59ba36addc2b2f9401580f014c7f58ea4e30989d\";i:42;s:17:\"password_hash_web\";s:64:\"2e619bbbe019d5d98f58284f79fc9c0d76ce04a25a17c52728d15ea2d73f9bd8\";s:4:\"cart\";a:3:{s:5:\"items\";a:3:{i:0;i:3;i:1;i:5;i:2;i:8;}s:5:\"total\";d:19.5;s:6:\"coupon\";N;}s:4:\"name\";s:10:\"Мария\";s:5:\"admin\";b:0;s:6:\"errors\";O:31:\"Illuminate\\Support\\ViewErrorBag\":1:{s:7:\"\u0000*\u0000bags\";a:1:{s:7:\"default\";O:29:\"Illuminate\\Support\\MessageBag\":2:{s:11:\"\u0000*\u0000messages\";a:1:{s:5:\"email\";a:1:{i:0;s:28:\"The email field is required.\";}}s:9:\"\u0000*\u0000format\";s:8:\":message\";}}}}",
+    "data_json": "{\"_token\":\"csrf-fixture-token\",\"_previous\":{\"url\":\"https:\\/\\/example.com\\/account\",\"route\":\"account\"},\"_flash\":{\"old\":[],\"new\":[]},\"login_web_59ba36addc2b2f9401580f014c7f58ea4e30989d\":42,\"password_hash_web\":\"2e619bbbe019d5d98f58284f79fc9c0d76ce04a25a17c52728d15ea2d73f9bd8\",\"cart\":{\"items\":[3,5,8],\"total\":19.5,\"coupon\":null},\"name\":\"\\u041c\\u0430\\u0440\\u0438\\u044f\",\"admin\":false}",
+    "database_php": "YTo5OntzOjY6Il90b2tlbiI7czoxODoiY3NyZi1maXh0dXJlLXRva2VuIjtzOjk6Il9wcmV2aW91cyI7YToyOntzOjM6InVybCI7czoyNzoiaHR0cHM6Ly9leGFtcGxlLmNvbS9hY2NvdW50IjtzOjU6InJvdXRlIjtzOjc6ImFjY291bnQiO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX1zOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aTo0MjtzOjE3OiJwYXNzd29yZF9oYXNoX3dlYiI7czo2NDoiMmU2MTliYmJlMDE5ZDVkOThmNTgyODRmNzlmYzljMGQ3NmNlMDRhMjVhMTdjNTI3MjhkMTVlYTJkNzNmOWJkOCI7czo0OiJjYXJ0IjthOjM6e3M6NToiaXRlbXMiO2E6Mzp7aTowO2k6MztpOjE7aTo1O2k6MjtpOjg7fXM6NToidG90YWwiO2Q6MTkuNTtzOjY6ImNvdXBvbiI7Tjt9czo0OiJuYW1lIjtzOjEwOiLQnNCw0YDQuNGPIjtzOjU6ImFkbWluIjtiOjA7czo2OiJlcnJvcnMiO086MzE6IklsbHVtaW5hdGVcU3VwcG9ydFxWaWV3RXJyb3JCYWciOjE6e3M6NzoiACoAYmFncyI7YToxOntzOjc6ImRlZmF1bHQiO086Mjk6IklsbHVtaW5hdGVcU3VwcG9ydFxNZXNzYWdlQmFnIjoyOntzOjExOiIAKgBtZXNzYWdlcyI7YToxOntzOjU6ImVtYWlsIjthOjE6e2k6MDtzOjI4OiJUaGUgZW1haWwgZmllbGQgaXMgcmVxdWlyZWQuIjt9fXM6OToiACoAZm9ybWF0IjtzOjg6IjptZXNzYWdlIjt9fX19",
+    "database_json": "eyJfdG9rZW4iOiJjc3JmLWZpeHR1cmUtdG9rZW4iLCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cHM6XC9cL2V4YW1wbGUuY29tXC9hY2NvdW50Iiwicm91dGUiOiJhY2NvdW50In0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjQyLCJwYXNzd29yZF9oYXNoX3dlYiI6IjJlNjE5YmJiZTAxOWQ1ZDk4ZjU4Mjg0Zjc5ZmM5YzBkNzZjZTA0YTI1YTE3YzUyNzI4ZDE1ZWEyZDczZjliZDgiLCJjYXJ0Ijp7Iml0ZW1zIjpbMyw1LDhdLCJ0b3RhbCI6MTkuNSwiY291cG9uIjpudWxsfSwibmFtZSI6Ilx1MDQxY1x1MDQzMFx1MDQ0MFx1MDQzOFx1MDQ0ZiIsImFkbWluIjpmYWxzZX0=",
+    "redis_php": "s:732:\"a:9:{s:6:\"_token\";s:18:\"csrf-fixture-token\";s:9:\"_previous\";a:2:{s:3:\"url\";s:27:\"https://example.com/account\";s:5:\"route\";s:7:\"account\";}s:6:\"_flash\";a:2:{s:3:\"old\";a:0:{}s:3:\"new\";a:0:{}}s:50:\"login_web_59ba36addc2b2f9401580f014c7f58ea4e30989d\";i:42;s:17:\"password_hash_web\";s:64:\"2e619bbbe019d5d98f58284f79fc9c0d76ce04a25a17c52728d15ea2d73f9bd8\";s:4:\"cart\";a:3:{s:5:\"items\";a:3:{i:0;i:3;i:1;i:5;i:2;i:8;}s:5:\"total\";d:19.5;s:6:\"coupon\";N;}s:4:\"name\";s:10:\"Мария\";s:5:\"admin\";b:0;s:6:\"errors\";O:31:\"Illuminate\\Support\\ViewErrorBag\":1:{s:7:\"\u0000*\u0000bags\";a:1:{s:7:\"default\";O:29:\"Illuminate\\Support\\MessageBag\":2:{s:11:\"\u0000*\u0000messages\";a:1:{s:5:\"email\";a:1:{i:0;s:28:\"The email field is required.\";}}s:9:\"\u0000*\u0000format\";s:8:\":message\";}}}}\";",
+    "encrypted_json": "eyJpdiI6InVMV2Vna1hFTFUxdzVjK2xld3BOaXc9PSIsInZhbHVlIjoiTXJWa2JqNmtUdC9JYlJNTlNpUlBXRXRPdUpaTDhmVGFnb0dVNlNYdGg1eUR6cjBpTk00V29rQW1QWjZNN3l4b2xtOGc5S3lGc1grRFY0Y1V0dXRFWkVnd1ZLOUZMVnpEb2dHdUhjc0RFL2FqSnhHL0Y5NFNKU3U5YWZ5TnYrMk1YWHZFbVZnWTc1L2szUlRLRmcwNnRBTFRZQlM0R2hNWTlTUmw0a0ltajN2RlM3Vy9kZlJWUEpTajFWbDlHSDlVVFJVZHZSeHl5Z0p0VlRabWVMVmhwcVpLRkJoQkI0eVBIa3FkcGU5M2p2R0UzbXhnZlpDUHBVT2NWYUlrU0FqbW0vbStlMmR6WjJRUnFZT3lTNzgzQk9RTVU3RU5nYVR6NWt0bUUxNEFhODE3NWtTQjRRY3ZMeXZWVEF1VUJDRjZaL1FWNEwzMkV2MkVoSTJpTEVLMVoxRHRMZVBndnd4dUVpOGxKMFFhbWhjTEoxVUhKUVlPWE9weWtmR2pTdG1FVXc4K2g0bVhsYUhyMTc4Z0ZYQ2xTRmZ1NERkd2VwSFlRcjhob0VJWVFXUGJUTEVpNUtKZXp2RG9GWUk1SHZhT2dTVEdwTUZ6WXFXMmMyM1NnUS9CM0hHZm1tVS9mend6UkNITXlpaEFCOTlMNmJhVW4yTVorODJMTENRVkVsRHVsVVp6eWJMbXZxOGpPODFzNHJNWmdnPT0iLCJtYWMiOiIwMWJiNDE5MzUxMWIyZjVlODczMDYyNzJmNzY4Y2UwODM2NTJjN2Q4MzlhYzVmMDFiMGVmNzA5ZjlmODIyZmIwIiwidGFnIjoiIn0=",
+    "encrypted_php": "eyJpdiI6IjI1SUxFZ0dMWWQrV0tMc3Y5aEVicWc9PSIsInZhbHVlIjoieWRIOW5wNUpMT0krTUl4R2lPdEtLTzdKR3M3dVBkK2VYNDNyQktNVHFwc0NlbkFENDFXMmRyMWlHV0JJc2RPb3M4Z21EeGhLWGZnSEFONTNGc2VZeTkzUzM2K0RGblE1eEN0TTV0amlweWNkT2JJUXQzclFrbXVRZHU5R2JjajlKd09LUjZwbmI4ZkVna0xQSTJoTzZBekVwTk0wN0ZXSVl3SWFXd08rS3pYbVk3cGJuMVRuVzBUQ0pFRTV4dXUzZFFESjU4a1ZQUXphUDFVeWRmNWpUSGtsaDFxZ1prQzl5aklqb0gwYXI4REUycGxMYTltYWN5aS9UVm9jUHVWeUJ2eG83dTR2Ylo1MndJUWI1T0VpazI2dU0yV3VINmxpM2FXZldxQWkwR25DTXh0RmxEaW4ySllHNk1qU2JpUm1XdkxabHVteEtEaGRRNDB4L2MxZHluKzR1MGo1dDBDTzNQQkVXLzdkN084NDdIdEI3dmtqM0FNNXdoYmVZRzhsb3NnNC8xM1NzKzcwOHBXM0JKL3duRnRseW56T0NVdzZFL292MUFqL08zdDdHWnVpRXZuaFM4Z1VONHRRMzM0RkpNenptU25lWXM5dWNXcm40QjBJaEl2aEEvRGFiKzZINHlqVnRMZ2NDZFRpYU9DWTg4dVZGNjJqOXhySjFldUh0MUFlbXVmQVFzVHMrOFMvQzhUWVc1M3oxNFo5elh4dk9kYkZtM21XVkZkdjJVZTFKeFgybUh6RExyNmo4Tk4rVER6eUpLUGtCQXVhK0xmUzdUSW1uODZmc1Rvc2RxWGZHV2pqQVdXanhJQVBFbzREQTEwYXpuTFFzYXg5L3dTOGpZZXJ4V3hkRWxyS1h3UThIM1N3eDNKU3Fsdzc3TzNLYkNJRUlDYjBuZEhES1h5UVR5M3FhZys5ZjdpMDNIQkgreUo2bU1qVmM5TVRsUGFWQ25UcHFSSDNKVm1mYUF3OHZOYkNFaTkyNS83V2pBbnJJWXY0SGlNci9RYlhUMGdnSjFaZ3duOVB3YmVXclNZbE9jQ1ZHZXNwRUN6MGJ3VEIxa21qd3JiZE9GUVQ0NnhzZFpEZlBVeTFMTnU3a3RweCs0UTBlWityYmJhTnFiRkZER2htNmlMeDlUODd1aHAySkNlZXFCMkhrQVhFWGNvUDlUcnVURWp4R0VuL3JuT3JuQTQ4eXZwMEUrdVEvSUhubEZyRGhjZjNBZGxRZmNBazErTU8vYWViSWdaTlljKyt4cGh1NndRYm9iWngrT1VZRGNicDgvQ1hueXhlUUlTOXY0TXlnOXI0Z3RVN2EwQ1Q4OHhRcDRBN3RHVT0iLCJtYWMiOiJlZjhhMzMxNDc3ODIxMDNlY2JhNmYyZmFhMzVhYTE3MTJhM2NlZDU3YjdlOTMxMTJjNzc4MTk1MTIwZTkxNTJkIiwidGFnIjoiIn0="
+}

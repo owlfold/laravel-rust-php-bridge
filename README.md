@@ -9,9 +9,18 @@ These are community packages. They are not part of Laravel and are not maintaine
 | Crate | What it does | Status |
 |---|---|---|
 | `owlfold-laravel-lang` | Laravel `lang/*.php` translations: `__()`, `trans_choice()` with plural rules, `:name` / `:Name` / `:NAME` replacements, fallback locale, MiniJinja functions | in preparation |
-| `owlfold-laravel-php-session` | Read a PHP Laravel session and cookies from Laravel Rust, so both apps can serve the same signed-in user | planned |
+| [`owlfold-laravel-php-session`](crates/php-session) | Read a PHP Laravel session from Laravel Rust: the encrypted cookie, the `database`, `redis` or `file` store, PHP's `serialize()` format, the signed-in user | ready for review, not yet on crates.io |
 
 Crates are published to [crates.io](https://crates.io) once they are ready. Until then, nothing here is stable.
+
+## Development
+
+```console
+$ cargo test --workspace --no-default-features
+$ cargo test -p owlfold-laravel-php-session --features "database redis file laravel/database-sqlite"
+```
+
+Fixtures under `tests/fixtures` are made by PHP Laravel itself (see each crate's README), so the tests check against what PHP really writes.
 
 ## Why separate packages
 

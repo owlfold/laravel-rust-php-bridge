@@ -1,0 +1,46 @@
+[package]
+name = "owlfold-laravel-php-session"
+version = "0.1.0"
+description = "Read a PHP Laravel session from Laravel Rust: the encrypted cookie, the database, Redis or file store, the signed-in user"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+readme = "README.md"
+keywords = ["laravel", "session", "php", "auth", "migration"]
+categories = ["web-programming", "authentication", "parser-implementations"]
+
+[features]
+default = ["laravel"]
+# Read the session for a Laravel Rust request: PhpSession::from_request.
+laravel = ["dep:laravel"]
+# PHP's `database` session driver, through Laravel Rust's database connections. Enable the backend
+# in your application's own `laravel-rust` dependency: database-postgres, database-mysql or database-sqlite.
+database = ["laravel", "laravel/database"]
+# PHP's `redis` session driver, through Laravel Rust's Redis connections.
+redis = ["laravel", "laravel/redis"]
+# PHP's `file` session driver.
+file = ["laravel", "dep:tokio", "tokio/fs"]
+
+[dependencies]
+laravel_core.workspace = true
+laravel = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true }
+base64.workspace = true
+hex.workspace = true
+hmac.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+subtle.workspace = true
+serde_json.workspace = true
+
+[package.metadata.docs.rs]
+# The database feature needs a backend; the application chooses one (database-postgres, -mysql, -sqlite).
+features = ["database", "redis", "file", "laravel/database-postgres"]
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros", "fs"] }
