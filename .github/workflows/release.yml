@@ -1,0 +1,35 @@
+# Publishes one crate to crates.io when a tag like php-session-v0.1.1 is pushed, through
+# crates.io's Trusted Publishing (a short-lived token from GitHub's OIDC; no secret is stored).
+# On crates.io, for each crate: Settings → Trusted Publishing → GitHub:
+# repository owlfold/laravel-rust-php-bridge, workflow release.yml, environment release.
+name: Release
+
+on:
+  push:
+    tags: ["*-v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Crate and version from the tag
+        id: tag
+        run: |
+          dir="${GITHUB_REF_NAME%-v*}"
+          version="${GITHUB_REF_NAME##*-v}"
+          crate="owlfold-laravel-${dir}"
+          actual=$(cargo metadata --no-deps --format-version 1 | jq -r --arg c "$crate" '.packages[] | select(.name == $c) | .version')
+          test "$actual" = "$version"
+          echo "crate=$crate" >> "$GITHUB_OUTPUT"
+      - run: cargo test -p ${{ steps.tag.outputs.crate }} --no-default-features
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+      - run: cargo publish -p ${{ steps.tag.outputs.crate }}
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
