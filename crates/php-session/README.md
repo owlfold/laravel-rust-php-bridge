@@ -180,4 +180,4 @@ $ cargo test --features file
 
 ## License
 
-MIT. See [LICENSE.md](https://github.com/owlfold/laravel-rust-packages/blob/main/LICENSE.md).
+MIT. See [LICENSE.md](https://github.com/owlfold/laravel-rust-php-bridge/blob/main/LICENSE.md).

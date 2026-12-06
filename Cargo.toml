@@ -1,4 +1,4 @@
-# Owlfold packages for Laravel Rust. Each crate in crates/ is published on its own.
+# Owlfold PHP bridge for Laravel Rust: crates for running next to a PHP Laravel app. Each crate in crates/ is published on its own.
 [workspace]
 resolver = "3"
 members = ["crates/*"]
@@ -8,7 +8,7 @@ edition = "2024"
 # Laravel Rust 0.2 requires Rust 1.99.
 rust-version = "1.99"
 license = "MIT"
-repository = "https://github.com/owlfold/laravel-rust-packages"
+repository = "https://github.com/owlfold/laravel-rust-php-bridge"
 authors = ["Volodymyr Pichkurov <31301297+vladimir-pitchkurov@users.noreply.github.com>"]
 
 [workspace.dependencies]
