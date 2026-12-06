@@ -1,17 +1,24 @@
-# Owlfold packages for Laravel Rust
+# Laravel Rust PHP bridge
 
-Packages for [Laravel Rust](https://laravel.com/rust/docs) that we built while moving a live PHP Laravel application, [DevSense](https://devsense.work), to Rust one page at a time. They run in production next to the PHP application, and each one is tested against what PHP Laravel actually outputs.
+Crates for running a [Laravel Rust](https://laravel.com/rust/docs) service **next to a PHP Laravel application**: on the same domain, with the same `APP_KEY` and the same stores, so you can move an application to Rust one route at a time.
+
+We built them while moving [DevSense](https://devsense.work), a live PHP Laravel site, to Laravel Rust. They run in production next to the PHP application, and their tests check against what PHP Laravel actually writes.
 
 These are community packages. They are not part of Laravel and are not maintained by the Laravel team.
 
-## Packages
+## Crates
 
 | Crate | What it does | Status |
 |---|---|---|
-| `owlfold-laravel-lang` | Laravel `lang/*.php` translations: `__()`, `trans_choice()` with plural rules, `:name` / `:Name` / `:NAME` replacements, fallback locale, MiniJinja functions | in preparation |
-| [`owlfold-laravel-php-session`](crates/php-session) | Read a PHP Laravel session from Laravel Rust: the encrypted cookie, the `database`, `redis` or `file` store, PHP's `serialize()` format, the signed-in user | ready for review, not yet on crates.io |
+| [`owlfold-laravel-php-session`](crates/php-session) | Read a PHP Laravel session: the encrypted cookie, the `database`, `redis` or `file` store, PHP's `serialize()` format, the signed-in user | ready for review, not yet on crates.io |
 
-Crates are published to [crates.io](https://crates.io) once they are ready. Until then, nothing here is stable.
+More will follow as we move further: reading PHP's cache, and Markdown rendered byte for byte as `league/commonmark` does.
+
+Looking for Laravel's `lang/*.php` translations in Laravel Rust (`__()`, `trans_choice()`)? That one is useful to any Laravel Rust application, so it lives in its own repository: [owlfold/laravel-rust-lang](https://github.com/owlfold/laravel-rust-lang).
+
+## Why a separate set of crates
+
+Laravel Rust is a framework for Rust applications first. Running it next to an existing PHP Laravel application is one use case among many, so the tools for that live here. When a feature makes sense for the framework itself, we propose it upstream as well.
 
 ## Development
 
@@ -21,10 +28,6 @@ $ cargo test -p owlfold-laravel-php-session --features "database redis file lara
 ```
 
 Fixtures under `tests/fixtures` are made by PHP Laravel itself (see each crate's README), so the tests check against what PHP really writes.
-
-## Why separate packages
-
-Laravel Rust is a framework for Rust applications first. Running it next to an existing PHP Laravel application is one use case among many, so tools for that live here. If a feature makes sense for the framework itself, we propose it upstream as well.
 
 ## License
 
