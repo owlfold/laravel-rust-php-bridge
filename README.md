@@ -11,8 +11,9 @@ These are community packages. They are not part of Laravel and are not maintaine
 | Crate | What it does | Status |
 |---|---|---|
 | [`owlfold-laravel-php-session`](crates/php-session) | Read a PHP Laravel session: the encrypted cookie, the `database`, `redis` or `file` store, PHP's `serialize()` format, the signed-in user | [crates.io](https://crates.io/crates/owlfold-laravel-php-session) |
+| [`owlfold-laravel-php-cache`](crates/php-cache) | Read values PHP put in its cache: the `redis` and `database` stores, Laravel's key prefixes, `serialize()` | 0.1.0, not published yet |
 
-More will follow as we move further: reading PHP's cache, and Markdown rendered byte for byte as `league/commonmark` does.
+More will follow as we move further: Markdown rendered byte for byte as `league/commonmark` does.
 
 Looking for Laravel's `lang/*.php` translations in Laravel Rust (`__()`, `trans_choice()`)? That one is useful to any Laravel Rust application, so it lives in its own repository: [owlfold/laravel-rust-lang](https://github.com/owlfold/laravel-rust-lang).
 
