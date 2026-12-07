@@ -23,7 +23,8 @@ redis = ["laravel", "laravel/redis"]
 
 [dependencies]
 # PHP's serialize() format: the reader shared with the session crate (no Laravel Rust needed for it).
-owlfold-laravel-php-session = { path = "../php-session", version = "0.1", default-features = false }
+# 0.1 and 0.2 have the same reader, so either satisfies a published php-cache.
+owlfold-laravel-php-session = { path = "../php-session", version = ">=0.1, <0.3", default-features = false }
 laravel = { workspace = true, optional = true }
 base64.workspace = true
 serde_json.workspace = true

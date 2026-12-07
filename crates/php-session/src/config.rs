@@ -135,6 +135,50 @@ pub struct PhpSessionConfig {
     pub(crate) serialization: Serialization,
     pub(crate) guard: String,
     pub(crate) guard_class: String,
+    pub(crate) cookie_options: CookieOptions,
+}
+
+/// The attributes PHP gives the session cookie and the `XSRF-TOKEN` cookie: `session.path`,
+/// `domain`, `secure`, `http_only`, `same_site`, `partitioned` and `expire_on_close`. Only
+/// needed to start or refresh a session ([`PhpSession::cookie_headers`](crate::PhpSession::cookie_headers)).
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[allow(clippy::struct_excessive_bools)] // one field per PHP setting
+pub struct CookieOptions {
+    /// `session.path` (`SESSION_PATH`), `/` by default.
+    pub path: String,
+    /// `session.domain` (`SESSION_DOMAIN`), none by default.
+    pub domain: Option<String>,
+    /// `session.secure` (`SESSION_SECURE_COOKIE`). `None` (the default): `secure` exactly when the
+    /// request came over HTTPS, as Symfony decides for a cookie without the setting.
+    pub secure: Option<bool>,
+    /// `session.http_only` (`SESSION_HTTP_ONLY`), true by default. The `XSRF-TOKEN` cookie is
+    /// never `httponly`: JavaScript reads it.
+    pub http_only: bool,
+    /// `session.same_site` (`SESSION_SAME_SITE`), lower case: `lax` by default, `None` for none.
+    pub same_site: Option<String>,
+    /// `session.partitioned` (`SESSION_PARTITIONED_COOKIE`).
+    pub partitioned: bool,
+    /// `session.expire_on_close` (`SESSION_EXPIRE_ON_CLOSE`): the session cookie ends with the
+    /// browser. The `XSRF-TOKEN` cookie keeps the lifetime either way, as in PHP.
+    pub expire_on_close: bool,
+    /// Whether PHP's CSRF middleware sends the `XSRF-TOKEN` cookie (Laravel does unless it was
+    /// switched off or set to check the origin only). True by default.
+    pub xsrf_cookie: bool,
+}
+
+impl Default for CookieOptions {
+    fn default() -> Self {
+        Self {
+            path: "/".into(),
+            domain: None,
+            secure: None,
+            http_only: true,
+            same_site: Some("lax".into()),
+            partitioned: false,
+            expire_on_close: false,
+            xsrf_cookie: true,
+        }
+    }
 }
 
 impl PhpSessionConfig {
@@ -151,7 +195,35 @@ impl PhpSessionConfig {
             serialization: Serialization::Php,
             guard: "web".into(),
             guard_class: DEFAULT_GUARD_CLASS.into(),
+            cookie_options: CookieOptions::default(),
         }
+    }
+
+    /// The cookie attributes; see [`CookieOptions`].
+    #[must_use]
+    pub fn cookie_options(mut self, options: CookieOptions) -> Self {
+        self.cookie_options = options;
+        self
+    }
+
+    /// The cookie attributes.
+    pub fn cookie_attributes(&self) -> &CookieOptions {
+        &self.cookie_options
+    }
+
+    /// How the session cookie arrives; see [`CookieEncryption`].
+    pub fn cookie_encryption_mode(&self) -> CookieEncryption {
+        self.cookie_encryption
+    }
+
+    /// `session.serialization`.
+    pub fn serialization_format(&self) -> Serialization {
+        self.serialization
+    }
+
+    /// `session.encrypt`.
+    pub fn encrypts(&self) -> bool {
+        self.encrypt
     }
 
     /// The session cookie's name: `session.cookie` (`SESSION_COOKIE`). Laravel's default is the
@@ -340,8 +412,51 @@ impl PhpSessionConfig {
         if let Some(class) = var("PHP_SESSION_GUARD_CLASS") {
             config = config.guard_class(class.trim());
         }
+        config.cookie_options = cookie_options_from_vars(&var)?;
         Ok(config)
     }
+}
+
+/// Laravel's `env()` reads `null` and `(null)` as null; config/session.php then has no value.
+fn not_null(value: Option<String>) -> Option<String> {
+    value.filter(|v| !matches!(v.trim().to_ascii_lowercase().as_str(), "null" | "(null)"))
+}
+
+fn cookie_options_from_vars(
+    var: &impl Fn(&str) -> Option<String>,
+) -> Result<CookieOptions, ConfigError> {
+    let mut options = CookieOptions::default();
+    if let Some(path) = not_null(var("PHP_SESSION_PATH")) {
+        path.trim().clone_into(&mut options.path);
+    }
+    options.domain = not_null(var("PHP_SESSION_DOMAIN")).map(|d| d.trim().to_owned());
+    options.secure = parse_bool(var, "PHP_SESSION_SECURE_COOKIE")?;
+    if let Some(http_only) = parse_bool(var, "PHP_SESSION_HTTP_ONLY")? {
+        options.http_only = http_only;
+    }
+    if let Some(value) = var("PHP_SESSION_SAME_SITE") {
+        // Symfony stores the attribute in lower case.
+        options.same_site = match value.trim().to_ascii_lowercase().as_str() {
+            "null" | "(null)" => None,
+            same_site @ ("lax" | "strict" | "none") => Some(same_site.to_owned()),
+            other => {
+                return Err(ConfigError {
+                    variable: "PHP_SESSION_SAME_SITE",
+                    message: format!("`{other}` is not lax, strict, none or null"),
+                });
+            }
+        };
+    }
+    if let Some(partitioned) = parse_bool(var, "PHP_SESSION_PARTITIONED_COOKIE")? {
+        options.partitioned = partitioned;
+    }
+    if let Some(on_close) = parse_bool(var, "PHP_SESSION_EXPIRE_ON_CLOSE")? {
+        options.expire_on_close = on_close;
+    }
+    if let Some(xsrf) = parse_bool(var, "PHP_SESSION_XSRF_COOKIE")? {
+        options.xsrf_cookie = xsrf;
+    }
+    Ok(options)
 }
 
 fn parse_number(
@@ -363,7 +478,7 @@ fn parse_bool(
     var: &impl Fn(&str) -> Option<String>,
     variable: &'static str,
 ) -> Result<Option<bool>, ConfigError> {
-    var(variable)
+    not_null(var(variable))
         .map(|v| match v.trim().to_ascii_lowercase().as_str() {
             "true" | "(true)" | "1" => Ok(true),
             "false" | "(false)" | "0" => Ok(false),
@@ -516,5 +631,52 @@ mod tests {
         let error =
             PhpSessionConfig::from_vars(vars(&[("PHP_SESSION_DRIVER", "file")])).unwrap_err();
         assert_eq!(error.variable, "PHP_SESSION_FILES");
+        let error =
+            PhpSessionConfig::from_vars(vars(&[("PHP_SESSION_SAME_SITE", "loose")])).unwrap_err();
+        assert_eq!(error.variable, "PHP_SESSION_SAME_SITE");
+    }
+
+    #[test]
+    fn reads_the_cookie_attributes() {
+        let config = PhpSessionConfig::from_vars(vars(&[
+            ("PHP_SESSION_PATH", "/app"),
+            ("PHP_SESSION_DOMAIN", ".example.com"),
+            ("PHP_SESSION_SECURE_COOKIE", "true"),
+            ("PHP_SESSION_HTTP_ONLY", "false"),
+            ("PHP_SESSION_SAME_SITE", "Strict"),
+            ("PHP_SESSION_PARTITIONED_COOKIE", "true"),
+            ("PHP_SESSION_EXPIRE_ON_CLOSE", "true"),
+            ("PHP_SESSION_XSRF_COOKIE", "false"),
+        ]))
+        .unwrap();
+        assert_eq!(
+            config.cookie_attributes(),
+            &CookieOptions {
+                path: "/app".into(),
+                domain: Some(".example.com".into()),
+                secure: Some(true),
+                http_only: false,
+                same_site: Some("strict".into()),
+                partitioned: true,
+                expire_on_close: true,
+                xsrf_cookie: false,
+            }
+        );
+        // Laravel's env() reads "null" as no value.
+        let config = PhpSessionConfig::from_vars(vars(&[
+            ("PHP_SESSION_DOMAIN", "null"),
+            ("PHP_SESSION_SECURE_COOKIE", "(null)"),
+            ("PHP_SESSION_SAME_SITE", "null"),
+        ]))
+        .unwrap();
+        let options = config.cookie_attributes();
+        assert_eq!(
+            (
+                options.domain.as_deref(),
+                options.secure,
+                options.same_site.as_deref()
+            ),
+            (None, None, None)
+        );
     }
 }

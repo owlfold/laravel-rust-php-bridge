@@ -30,8 +30,9 @@ pub fn decrypt_cookie(name: &str, value: &str, encrypter: &Encrypter) -> Option<
         .map(str::to_owned)
 }
 
-/// A cookie value PHP's `EncryptCookies` accepts. This crate only reads PHP's session; this is for
-/// tests and tools.
+/// A cookie value PHP's `EncryptCookies` accepts: `encrypt(prefix . value)` without serializing,
+/// the prefix being `hmac_sha1(name . "v2", key) . "|"` with the current key, as PHP encrypts the
+/// cookies of a response.
 ///
 /// # Errors
 ///

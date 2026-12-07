@@ -1,0 +1,55 @@
+{
+    "note": "Made by make-writing.php with Laravel's and Symfony's classes; no key involved.",
+    "laravel": "v13.45.0",
+    "attributes": {
+        "_token": "Hx0rTqA9KbZcWv3LmN8pQs2Ud5Ye7Rf1Gi4Jk6Ol",
+        "_previous": {
+            "url": "https://example.com/ru/quizzes/php-basics?utm_source=x&a=1",
+            "route": "quizzes.show"
+        },
+        "_flash": {
+            "old": [],
+            "new": []
+        },
+        "pending_quiz": {
+            "slug": "php-basics",
+            "answers": {
+                "12": 1,
+                "13": 0
+            }
+        },
+        "list": [
+            "a",
+            "b"
+        ],
+        "name": "Мария \"q\" \\ / <b> 'x' 😀",
+        "control": "tab\tnew\nline\u0001",
+        "numbers": [
+            0,
+            -7,
+            19.5,
+            1,
+            0.1
+        ],
+        "flags": [
+            true,
+            false,
+            null
+        ],
+        "empty": []
+    },
+    "data_json": "{\"_token\":\"Hx0rTqA9KbZcWv3LmN8pQs2Ud5Ye7Rf1Gi4Jk6Ol\",\"_previous\":{\"url\":\"https:\\/\\/example.com\\/ru\\/quizzes\\/php-basics?utm_source=x&a=1\",\"route\":\"quizzes.show\"},\"_flash\":{\"old\":[],\"new\":[]},\"pending_quiz\":{\"slug\":\"php-basics\",\"answers\":{\"12\":1,\"13\":0}},\"list\":[\"a\",\"b\"],\"name\":\"\\u041c\\u0430\\u0440\\u0438\\u044f \\\"q\\\" \\\\ \\/ <b> 'x' \\ud83d\\ude00\",\"control\":\"tab\\tnew\\nline\\u0001\",\"numbers\":[0,-7,19.5,1,0.1],\"flags\":[true,false,null],\"empty\":[]}",
+    "data_php": "a:10:{s:6:\"_token\";s:40:\"Hx0rTqA9KbZcWv3LmN8pQs2Ud5Ye7Rf1Gi4Jk6Ol\";s:9:\"_previous\";a:2:{s:3:\"url\";s:58:\"https://example.com/ru/quizzes/php-basics?utm_source=x&a=1\";s:5:\"route\";s:12:\"quizzes.show\";}s:6:\"_flash\";a:2:{s:3:\"old\";a:0:{}s:3:\"new\";a:0:{}}s:12:\"pending_quiz\";a:2:{s:4:\"slug\";s:10:\"php-basics\";s:7:\"answers\";a:2:{i:12;i:1;i:13;i:0;}}s:4:\"list\";a:2:{i:0;s:1:\"a\";i:1;s:1:\"b\";}s:4:\"name\";s:31:\"Мария \"q\" \\ / <b> 'x' 😀\";s:7:\"control\";s:13:\"tab\tnew\nline\u0001\";s:7:\"numbers\";a:5:{i:0;i:0;i:1;i:-7;i:2;d:19.5;i:3;d:1;i:4;d:0.1;}s:5:\"flags\";a:3:{i:0;b:1;i:1;b:0;i:2;N;}s:5:\"empty\";a:0:{}}",
+    "database_json": "eyJfdG9rZW4iOiJIeDByVHFBOUtiWmNXdjNMbU44cFFzMlVkNVllN1JmMUdpNEprNk9sIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHBzOlwvXC9leGFtcGxlLmNvbVwvcnVcL3F1aXp6ZXNcL3BocC1iYXNpY3M/dXRtX3NvdXJjZT14JmE9MSIsInJvdXRlIjoicXVpenplcy5zaG93In0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfSwicGVuZGluZ19xdWl6Ijp7InNsdWciOiJwaHAtYmFzaWNzIiwiYW5zd2VycyI6eyIxMiI6MSwiMTMiOjB9fSwibGlzdCI6WyJhIiwiYiJdLCJuYW1lIjoiXHUwNDFjXHUwNDMwXHUwNDQwXHUwNDM4XHUwNDRmIFwicVwiIFxcIFwvIDxiPiAneCcgXHVkODNkXHVkZTAwIiwiY29udHJvbCI6InRhYlx0bmV3XG5saW5lXHUwMDAxIiwibnVtYmVycyI6WzAsLTcsMTkuNSwxLDAuMV0sImZsYWdzIjpbdHJ1ZSxmYWxzZSxudWxsXSwiZW1wdHkiOltdfQ==",
+    "redis_json": "s:442:\"{\"_token\":\"Hx0rTqA9KbZcWv3LmN8pQs2Ud5Ye7Rf1Gi4Jk6Ol\",\"_previous\":{\"url\":\"https:\\/\\/example.com\\/ru\\/quizzes\\/php-basics?utm_source=x&a=1\",\"route\":\"quizzes.show\"},\"_flash\":{\"old\":[],\"new\":[]},\"pending_quiz\":{\"slug\":\"php-basics\",\"answers\":{\"12\":1,\"13\":0}},\"list\":[\"a\",\"b\"],\"name\":\"\\u041c\\u0430\\u0440\\u0438\\u044f \\\"q\\\" \\\\ \\/ <b> 'x' \\ud83d\\ude00\",\"control\":\"tab\\tnew\\nline\\u0001\",\"numbers\":[0,-7,19.5,1,0.1],\"flags\":[true,false,null],\"empty\":[]}\";",
+    "now": 1796678557,
+    "expires": 1796685757,
+    "cookie_value": "eyJpdiI6Ij+/abc=",
+    "cookies": {
+        "session": "laravel_session=eyJpdiI6Ij%2B%2Fabc%3D; expires=Mon, 07 Dec 2026 23:22:37 GMT; Max-Age=7200; path=/; httponly; samesite=lax",
+        "xsrf": "XSRF-TOKEN=eyJpdiI6Ij%2B%2Fabc%3D; expires=Mon, 07 Dec 2026 23:22:37 GMT; Max-Age=7200; path=/; samesite=lax",
+        "session_https": "laravel_session=eyJpdiI6Ij%2B%2Fabc%3D; expires=Mon, 07 Dec 2026 23:22:37 GMT; Max-Age=7200; path=/; secure; httponly; samesite=lax",
+        "everything": "laravel_session=eyJpdiI6Ij%2B%2Fabc%3D; path=/app; domain=.example.com; secure; httponly; samesite=strict; partitioned",
+        "no_same_site": "XSRF-TOKEN=eyJpdiI6Ij%2B%2Fabc%3D; expires=Mon, 07 Dec 2026 23:22:37 GMT; Max-Age=7200; path=/"
+    }
+}
