@@ -1,0 +1,35 @@
+[package]
+name = "owlfold-laravel-php-cache"
+version = "0.1.0"
+description = "Read values a PHP Laravel application put in its cache (Redis or database store) from Laravel Rust"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+readme = "README.md"
+keywords = ["laravel", "cache", "php", "redis", "migration"]
+categories = ["web-programming", "caching", "parser-implementations"]
+
+[features]
+default = ["laravel"]
+# PhpCache::get for a Laravel Rust application (pick the store's feature too).
+laravel = ["dep:laravel"]
+# PHP's `database` cache store, through Laravel Rust's database connections. Enable the backend
+# in your application's own `laravel-rust` dependency: database-postgres, database-mysql or database-sqlite.
+database = ["laravel", "laravel/database"]
+# PHP's `redis` cache store, through Laravel Rust's Redis connections.
+redis = ["laravel", "laravel/redis"]
+
+[dependencies]
+# PHP's serialize() format: the reader shared with the session crate (no Laravel Rust needed for it).
+owlfold-laravel-php-session = { path = "../php-session", version = "0.1", default-features = false }
+laravel = { workspace = true, optional = true }
+base64.workspace = true
+serde_json.workspace = true
+
+[package.metadata.docs.rs]
+features = ["database", "redis", "laravel/database-postgres"]
+
+[lints]
+workspace = true

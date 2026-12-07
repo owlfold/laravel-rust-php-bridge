@@ -1,0 +1,84 @@
+{
+    "laravel": "v13.45.0",
+    "cases": [
+        {
+            "name": "true",
+            "redis": "b:1;",
+            "get": true,
+            "postgres": "b:1;",
+            "mysql": "b:1;"
+        },
+        {
+            "name": "false",
+            "redis": "b:0;",
+            "get": false,
+            "postgres": "b:0;",
+            "mysql": "b:0;"
+        },
+        {
+            "name": "int",
+            "redis": 42,
+            "get": 42,
+            "postgres": "i:42;",
+            "mysql": "i:42;"
+        },
+        {
+            "name": "negative_float",
+            "redis": -1.5,
+            "get": -1.5,
+            "postgres": "d:-1.5;",
+            "mysql": "d:-1.5;"
+        },
+        {
+            "name": "numeric_string",
+            "redis": "12",
+            "get": "12",
+            "postgres": "s:2:\"12\";",
+            "mysql": "s:2:\"12\";"
+        },
+        {
+            "name": "string",
+            "redis": "s:30:\"Привет, \"мир\"; a:1:{}\";",
+            "get": "Привет, \"мир\"; a:1:{}",
+            "postgres": "s:30:\"Привет, \"мир\"; a:1:{}\";",
+            "mysql": "s:30:\"Привет, \"мир\"; a:1:{}\";"
+        },
+        {
+            "name": "list",
+            "redis": "a:3:{i:0;i:1;i:1;s:3:\"two\";i:2;N;}",
+            "get": [
+                1,
+                "two",
+                null
+            ],
+            "postgres": "a:3:{i:0;i:1;i:1;s:3:\"two\";i:2;N;}",
+            "mysql": "a:3:{i:0;i:1;i:1;s:3:\"two\";i:2;N;}"
+        },
+        {
+            "name": "map",
+            "redis": "a:2:{s:1:\"a\";i:1;s:1:\"b\";a:1:{s:1:\"c\";b:1;}}",
+            "get": {
+                "a": 1,
+                "b": {
+                    "c": true
+                }
+            },
+            "postgres": "a:2:{s:1:\"a\";i:1;s:1:\"b\";a:1:{s:1:\"c\";b:1;}}",
+            "mysql": "a:2:{s:1:\"a\";i:1;s:1:\"b\";a:1:{s:1:\"c\";b:1;}}"
+        },
+        {
+            "name": "object",
+            "redis": "O:5:\"Point\":3:{s:1:\"x\";i:1;s:8:\"\u0000*\u0000label\";s:1:\"p\";s:11:\"\u0000Point\u0000tags\";a:1:{i:0;s:1:\"a\";}}",
+            "get": null,
+            "postgres": "Tzo1OiJQb2ludCI6Mzp7czoxOiJ4IjtpOjE7czo4OiIAKgBsYWJlbCI7czoxOiJwIjtzOjExOiIAUG9pbnQAdGFncyI7YToxOntpOjA7czoxOiJhIjt9fQ==",
+            "mysql": "O:5:\"Point\":3:{s:1:\"x\";i:1;s:8:\"\u0000*\u0000label\";s:1:\"p\";s:11:\"\u0000Point\u0000tags\";a:1:{i:0;s:1:\"a\";}}"
+        },
+        {
+            "name": "enum",
+            "redis": "E:11:\"Status:Open\";",
+            "get": "open",
+            "postgres": "E:11:\"Status:Open\";",
+            "mysql": "E:11:\"Status:Open\";"
+        }
+    ]
+}
