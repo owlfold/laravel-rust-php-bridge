@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.1.0 — unreleased
+## 0.1.1 — 2026-12-08
+
+- Works with `owlfold-laravel-php-session` 0.1 and 0.2 (`>=0.1, <0.3`), so an application that uses php-session 0.2 does not pull a second copy of it.
+
+## 0.1.0 — 2026-12-07
 
 First release.
 
