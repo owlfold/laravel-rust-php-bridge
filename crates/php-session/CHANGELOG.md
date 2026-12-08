@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.0 — unreleased
+
+Start and write a guest's session as PHP's `StartSession` middleware does, so a page drawn by Rust carries a CSRF token PHP accepts on the next `POST`.
+
+- `PhpSession::start(&request, &config)`: `Started::New` (no session cookie: a new id and `_token`, 40 letters and digits each from the operating system's CSPRNG), `Started::Stored` (the visitor's session), or `Started::Unusable` (a cookie that leads to no readable session: leave the request to PHP).
+- `PhpSession::fresh`, `put`, `forget`, `set_previous` (`_previous.url` and `_previous.route`), `has_flash_data`, `age_flash_data`, `is_stored`, `random_token`.
+- `PhpSession::save(&request, &config)`: ages flash data and writes the session as PHP writes it — `database` (`payload`, `last_activity`, `user_id`, `ip_address`, `user_agent` cut to 500 characters), `redis` (`serialize()`d value, the lifetime as TTL) and `file`. A new session is only inserted where its id is free; a stored one is only written if it still holds what it was loaded with (compared in the `UPDATE`, in one Lua script, or just before writing the file), and `save` returns `false` otherwise.
+- `PhpSession::cookie_headers`: the `XSRF-TOKEN` and session `Set-Cookie` headers, encrypted as `EncryptCookies` does and written byte for byte as Symfony's `Cookie::__toString()` (`expires`, `Max-Age`, `path`, `domain`, `secure` — from the request when `session.secure` is not set —, `httponly`, `samesite`, `partitioned`, `expire_on_close`).
+- `PhpSession::encode_data`, `session::encode_database_payload`, `session::encode_cache_value`.
+- New modules: `serialize` (`php_json_encode` with PHP's default escaping, `php_json_encode_with` and `JsonOptions` for `json_encode()` flags — `JsonOptions::BLADE` is Blade's `@json` —, `php_serialize`) and `set_cookie` (`SetCookie`, `http_date`, `rawurlencode`).
+- `CookieOptions` and `PHP_SESSION_PATH`, `PHP_SESSION_DOMAIN`, `PHP_SESSION_SECURE_COOKIE`, `PHP_SESSION_HTTP_ONLY`, `PHP_SESSION_SAME_SITE`, `PHP_SESSION_PARTITIONED_COOKIE`, `PHP_SESSION_EXPIRE_ON_CLOSE`, `PHP_SESSION_XSRF_COOKIE`. `null` and `(null)` read as no value, as Laravel's `env()` reads them.
+- `serde_json`'s `preserve_order`: session attributes keep PHP's order, so data written back is the data PHP would write.
+- `owlfold-laravel-php-cache` accepts this crate in 0.1 or 0.2 (the `serialize()` reader is the same).
+- `examples/guest_session.rs` and `tests/fixtures/accept.php`: PHP Laravel itself reads a session this crate started. `tests/fixtures/make-writing.php`: fixtures of what PHP writes.
+
 ## 0.1.0 — 2026-12-06
 
 First release.
