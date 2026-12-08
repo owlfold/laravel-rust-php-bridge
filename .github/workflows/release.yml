@@ -1,4 +1,5 @@
-# Publishes one crate to crates.io when a tag like php-session-v0.1.1 is pushed, through
+# Publishes one crate to crates.io when a tag like php-session-v0.1.1 (or the full crate name,
+# owlfold-laravel-php-session-v0.1.1) is pushed, through
 # crates.io's Trusted Publishing (a short-lived token from GitHub's OIDC; no secret is stored).
 # On crates.io, for each crate: Settings → Trusted Publishing → GitHub:
 # repository owlfold/laravel-rust-php-bridge, workflow release.yml, environment release.
@@ -22,6 +23,7 @@ jobs:
         id: tag
         run: |
           dir="${GITHUB_REF_NAME%-v*}"
+          dir="${dir#owlfold-laravel-}"
           version="${GITHUB_REF_NAME##*-v}"
           crate="owlfold-laravel-${dir}"
           actual=$(cargo metadata --no-deps --format-version 1 | jq -r --arg c "$crate" '.packages[] | select(.name == $c) | .version')
