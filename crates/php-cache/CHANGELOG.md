@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 — unreleased
+
+- Laravel Rust 0.3 (`laravel-rust` `0.3`) and `owlfold-laravel-php-session` 0.3. Laravel Rust is part of this crate's API, so this is a new minor version; the code did not change.
+
 ## 0.1.1 — 2026-12-08
 
 - Works with `owlfold-laravel-php-session` 0.1 and 0.2 (`>=0.1, <0.3`), so an application that uses php-session 0.2 does not pull a second copy of it.

@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.2.0 — unreleased
+## 0.3.0 — unreleased
+
+- Laravel Rust 0.3 (`laravel-rust` and `laravel-rust-core` `0.3`). Laravel Rust is part of this crate's API (`Request`, `db`, `redis`), so 0.3 of Laravel Rust means 0.3 of this crate; the code did not change. Laravel Rust 0.3 talks to the database through its own driver (no `sqlx`): the `database` driver's queries are the same SQL.
+
+## 0.2.0 — 2026-12-08
 
 Start and write a guest's session as PHP's `StartSession` middleware does, so a page drawn by Rust carries a CSRF token PHP accepts on the next `POST`.
 
