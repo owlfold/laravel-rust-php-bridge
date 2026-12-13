@@ -34,7 +34,7 @@
 //!
 //! ```toml
 //! [dependencies]
-//! owlfold-laravel-php-session = { version = "0.2", features = ["database"] }
+//! owlfold-laravel-php-session = { version = "0.3", features = ["database"] }
 //! ```
 //!
 //! ```ignore
