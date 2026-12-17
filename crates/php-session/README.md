@@ -19,7 +19,7 @@ This is a community package. It is not part of Laravel and is not maintained by 
 
 ```toml
 [dependencies]
-owlfold-laravel-php-session = { version = "0.3", features = ["database"] }
+owlfold-laravel-php-session = { version = "0.4", features = ["database"] }
 ```
 
 Enable the feature of the driver your PHP application uses:
@@ -32,7 +32,7 @@ Enable the feature of the driver your PHP application uses:
 
 `laravel` (on by default) adds `PhpSession::from_request`, `load`, `start` and `save`. Without it, the crate is a set of plain functions: decrypt and encrypt a cookie, decode and encode session data, read and write PHP's `serialize()` format, write `Set-Cookie` headers.
 
-Requires Laravel Rust 0.3 and Rust 1.99. Tested against sessions made by PHP Laravel 13.45.
+Requires Laravel Rust 0.4 and Rust 1.99 (for Laravel Rust 0.3 use php-session 0.3; for 0.2, php-session 0.2). Tested against sessions made by PHP Laravel 13.45.
 
 ## Usage
 

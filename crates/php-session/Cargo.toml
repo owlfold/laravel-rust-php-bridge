@@ -1,6 +1,6 @@
 [package]
 name = "owlfold-laravel-php-session"
-version = "0.3.0"
+version = "0.4.0"
 description = "Read a PHP Laravel session from Laravel Rust (the encrypted cookie, the database, Redis or file store, the signed-in user) and start or write one for guests as PHP does"
 edition.workspace = true
 rust-version.workspace = true

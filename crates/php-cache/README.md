@@ -17,7 +17,7 @@ This is a community package. It is not part of Laravel and is not maintained by 
 
 ```toml
 [dependencies]
-owlfold-laravel-php-cache = { version = "0.2", features = ["redis"] }
+owlfold-laravel-php-cache = { version = "0.3", features = ["redis"] }
 ```
 
 | Feature | PHP store | Needs |
@@ -27,7 +27,7 @@ owlfold-laravel-php-cache = { version = "0.2", features = ["redis"] }
 
 `laravel` (on by default) adds `PhpCache`. Without it, the crate is a set of plain functions: build the full key, decode a stored value, PHP's `is_numeric()`.
 
-Requires Laravel Rust 0.3 and Rust 1.99. Tested against values written by PHP Laravel 13.45's own stores.
+Requires Laravel Rust 0.4 and Rust 1.99 (for Laravel Rust 0.3 use php-cache 0.2; for 0.2, php-cache 0.1). Tested against values written by PHP Laravel 13.45's own stores.
 
 ## Usage
 

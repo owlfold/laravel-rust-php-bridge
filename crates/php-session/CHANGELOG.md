@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.3.0 — unreleased
+## 0.4.0 — unreleased
+
+- Laravel Rust 0.4 (`laravel-rust` and `laravel-rust-core` `0.4`). Laravel Rust is part of this crate's API (`Request`, `db`, `redis`), and a crate built for 0.3 cannot take a 0.4 `Request`, so 0.4 of Laravel Rust means 0.4 of this crate; the code did not change. None of 0.4's breaking changes (validation rule arrays, `load_where`, the lowercase `Ulid`, `TypesenseEngine`) touch it.
+- The "remember me" change of Laravel Rust 0.4 (an expiry inside Laravel Rust's own remember cookie) does not apply: this crate reads PHP's `remember_web_…` cookie, whose format PHP decides.
+
+## 0.3.0 — 2026-12-13
 
 - Laravel Rust 0.3 (`laravel-rust` and `laravel-rust-core` `0.3`). Laravel Rust is part of this crate's API (`Request`, `db`, `redis`), so 0.3 of Laravel Rust means 0.3 of this crate; the code did not change. Laravel Rust 0.3 talks to the database through its own driver (no `sqlx`): the `database` driver's queries are the same SQL.
 
