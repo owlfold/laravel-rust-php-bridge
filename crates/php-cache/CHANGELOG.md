@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.2.0 — unreleased
+## 0.3.0 — unreleased
+
+- Laravel Rust 0.4 (`laravel-rust` `0.4`) and `owlfold-laravel-php-session` 0.4. Laravel Rust is part of this crate's API (`db`, `redis`), so this is a new minor version; the code did not change.
+
+## 0.2.0 — 2026-12-13
 
 - Laravel Rust 0.3 (`laravel-rust` `0.3`) and `owlfold-laravel-php-session` 0.3. Laravel Rust is part of this crate's API, so this is a new minor version; the code did not change.
 
