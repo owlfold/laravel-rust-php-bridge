@@ -5,16 +5,16 @@ members = ["crates/*"]
 
 [workspace.package]
 edition = "2024"
-# Laravel Rust 0.4 requires Rust 1.99.
+# Laravel Rust 0.5 requires Rust 1.99.
 rust-version = "1.99"
 license = "MIT"
 repository = "https://github.com/owlfold/laravel-rust-php-bridge"
 authors = ["Volodymyr Pichkurov <31301297+vladimir-pitchkurov@users.noreply.github.com>"]
 
 [workspace.dependencies]
-# Laravel Rust is in beta: a new minor version (0.5) may change its API, so we follow 0.4.x.
-laravel = { package = "laravel-rust", version = "0.4", default-features = false }
-laravel_core = { package = "laravel-rust-core", version = "0.4", default-features = false }
+# Laravel Rust is in beta: a new minor version (0.6) may change its API, so we follow 0.5.x.
+laravel = { package = "laravel-rust", version = "0.5", default-features = false }
+laravel_core = { package = "laravel-rust-core", version = "0.5", default-features = false }
 base64 = "0.23"
 hex = "0.4"
 hmac = "0.13"
