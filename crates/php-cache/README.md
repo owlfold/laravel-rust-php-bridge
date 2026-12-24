@@ -80,4 +80,4 @@ To check a key, look it up on the PHP side: `php artisan tinker --execute="dump(
 
 ## License
 
-MIT. See [LICENSE.md](../../LICENSE.md).
+MIT. See [LICENSE.md](https://github.com/owlfold/laravel-rust-php-bridge/blob/main/LICENSE.md).
