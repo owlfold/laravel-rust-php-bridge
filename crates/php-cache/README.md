@@ -17,7 +17,7 @@ This is a community package. It is not part of Laravel and is not maintained by 
 
 ```toml
 [dependencies]
-owlfold-laravel-php-cache = { version = "0.3", features = ["redis"] }
+owlfold-laravel-php-cache = { version = "0.4", features = ["redis"] }
 ```
 
 | Feature | PHP store | Needs |
@@ -27,7 +27,7 @@ owlfold-laravel-php-cache = { version = "0.3", features = ["redis"] }
 
 `laravel` (on by default) adds `PhpCache`. Without it, the crate is a set of plain functions: build the full key, decode a stored value, PHP's `is_numeric()`.
 
-Requires Laravel Rust 0.4 and Rust 1.99 (for Laravel Rust 0.3 use php-cache 0.2; for 0.2, php-cache 0.1). Tested against values written by PHP Laravel 13.45's own stores.
+Requires Laravel Rust 0.5 and Rust 1.99 (for Laravel Rust 0.4 use php-cache 0.3; for 0.3, php-cache 0.2; for 0.2, php-cache 0.1). Tested against values written by PHP Laravel 13.45's own stores.
 
 ## Usage
 
@@ -80,4 +80,4 @@ To check a key, look it up on the PHP side: `php artisan tinker --execute="dump(
 
 ## License
 
-MIT. See [LICENSE.md](../../LICENSE.md).
+MIT. See [LICENSE.md](https://github.com/owlfold/laravel-rust-php-bridge/blob/main/LICENSE.md).

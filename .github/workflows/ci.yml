@@ -27,8 +27,9 @@ jobs:
       - run: cargo doc -p owlfold-laravel-php-session --no-deps --features "database redis file laravel/database-sqlite"
         env:
           RUSTDOCFLAGS: -D warnings
-      - run: cargo package -p owlfold-laravel-php-session --locked
       - run: cargo doc -p owlfold-laravel-php-cache --no-deps --features "database redis laravel/database-sqlite"
         env:
           RUSTDOCFLAGS: -D warnings
-      - run: cargo package -p owlfold-laravel-php-cache --locked
+      # Both at once: php-cache may need a php-session that is not on crates.io yet, and cargo then
+      # takes the one it has just packaged.
+      - run: cargo package --workspace --locked
