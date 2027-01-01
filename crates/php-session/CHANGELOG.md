@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 — 2027-01-02
+
+- Laravel Rust 0.7 (`laravel-rust` and `laravel-rust-core` `0.7`). Laravel Rust is part of this crate's API (`Request`, `db`, `redis`), and a crate built for 0.5 cannot take a 0.7 `Request`, so a new minor version; the code did not change. There is no release for Laravel Rust 0.6: from 0.5 go to 0.7.
+- None of the breaking changes of Laravel Rust 0.6 and 0.7 touch it. Its login throttling, two-factor authentication, API tokens and the way its own `sessions` store binds `user_id` belong to Laravel Rust's own sessions; this crate reads and writes PHP's with its own queries.
+- Since Laravel Rust 0.7 `.env` is in the process environment before the application is built, so `PhpSessionConfig::from_env` also works in a service provider or a middleware closure, not only once the application runs.
+
 ## 0.5.0 — 2026-12-24
 
 - Laravel Rust 0.5 (`laravel-rust` and `laravel-rust-core` `0.5`). Laravel Rust is part of this crate's API (`Request`, `db`, `redis`), and a crate built for 0.4 cannot take a 0.5 `Request`, so 0.5 of Laravel Rust means 0.5 of this crate; the code did not change. None of 0.5's breaking changes (`Option` from a queue dispatch, `retry_on_lost_connection` removed, `locale` in `config::app::App`) touch it.

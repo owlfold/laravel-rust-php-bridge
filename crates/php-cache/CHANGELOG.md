@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 — 2027-01-02
+
+- Laravel Rust 0.7 (`laravel-rust` `0.7`) and `owlfold-laravel-php-session` 0.7. Laravel Rust is part of this crate's API (`db`, `redis`), so this is a new minor version; the code did not change.
+- The version number skips 0.5 and 0.6: from now on it is Laravel Rust's minor version, as in `owlfold-laravel-php-session` and `owlfold-laravel-mcp`.
+
 ## 0.4.0 — 2026-12-24
 
 - Laravel Rust 0.5 (`laravel-rust` `0.5`) and `owlfold-laravel-php-session` 0.5. Laravel Rust is part of this crate's API (`db`, `redis`), so this is a new minor version; the code did not change. The crate only reads, so the new retry of a query after a lost connection cannot apply anything twice.
